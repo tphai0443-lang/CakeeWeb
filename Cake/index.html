@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GenZ Sell Nom</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>GenZ Sell Nom</h1>
+      <p>Be Our hero. Just Help buy something today! '_' </p>
+    </header>
+
+    <div class="shop-layout">
+      <!-- Expanded Menu Grid (6 items with images) -->
+      <section class="menu-grid">
+
+        <!-- 1. Country Sourdough -->
+        <div class="item-card">
+          <div class="item-img-wrap">
+            <span class="item-badge">Organic 24h</span>
+            <img src="https://images.unsplash.com/photo-1589367920969-ab8e050bbb04?auto=format&fit=crop&w=600&q=80" alt="Country Sourdough Loaf" />
+          </div>
+          <div class="card-body">
+            <h2 class="item-title">Country Sourdough</h2>
+            <p class="item-desc">Crisp caramelized crust with an airy, moist interior. Naturally fermented for 24 hours.</p>
+            <div class="card-footer">
+              <span class="item-price">$7.50</span>
+              <button class="btn-add" onclick="addToCart('Country Sourdough', 7.50)">+ Add</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Almond Croissant -->
+        <div class="item-card">
+          <div class="item-img-wrap">
+            <span class="item-badge">Bestseller</span>
+            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80" alt="Almond Croissant" />
+          </div>
+          <div class="card-body">
+            <h2 class="item-title">Almond Croissant</h2>
+            <p class="item-desc">Twice-baked butter croissant loaded with rich vanilla-almond frangipane cream.</p>
+            <div class="card-footer">
+              <span class="item-price">$4.75</span>
+              <button class="btn-add" onclick="addToCart('Almond Croissant', 4.75)">+ Add</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Cardamom Morning Bun -->
+        <div class="item-card">
+          <div class="item-img-wrap">
+            <span class="item-badge">Signature</span>
+            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80" alt="Cardamom Morning Bun" />
+          </div>
+          <div class="card-body">
+            <h2 class="item-title">Cardamom Morning Bun</h2>
+            <p class="item-desc">Brioche dough laminated with French butter, freshly cracked cardamom, and raw sugar.</p>
+            <div class="card-footer">
+              <span class="item-price">$4.25</span>
+              <button class="btn-add" onclick="addToCart('Cardamom Bun', 4.25)">+ Add</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Fresh Fruit Tart -->
+        <div class="item-card">
+          <div class="item-img-wrap">
+            <span class="item-badge">Seasonal</span>
+            <img src="https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=600&q=80" alt="Strawberry Pistachio Tart" />
+          </div>
+          <div class="card-body">
+            <h2 class="item-title">Fresh Berry Tart</h2>
+            <p class="item-desc">Sweet butter sablé shell filled with mascarpone pastry cream and glazed ripe berries.</p>
+            <div class="card-footer">
+              <span class="item-price">$6.00</span>
+              <button class="btn-add" onclick="addToCart('Berry Tart', 6.00)">+ Add</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Dark Chocolate Brownie -->
+        <div class="item-card">
+          <div class="item-img-wrap">
+            <span class="item-badge">Gluten-Free</span>
+            <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=80" alt="Dark Chocolate Brownie" />
+          </div>
+          <div class="card-body">
+            <h2 class="item-title">Dark Choc Brownie</h2>
+            <p class="item-desc">Fudgy 70% dark Valrhona chocolate square finished with flakes of smoked sea salt.</p>
+            <div class="card-footer">
+              <span class="item-price">$5.00</span>
+              <button class="btn-add" onclick="addToCart('Dark Choc Brownie', 5.00)">+ Add</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. French Baguette Duo -->
+        <div class="item-card">
+          <div class="item-img-wrap">
+            <span class="item-badge">Daily Classic</span>
+            <img src="https://images.unsplash.com/photo-1549931319-a545dcf3bc73?auto=format&fit=crop&w=600&q=80" alt="Artisan Baguettes" />
+          </div>
+          <div class="card-body">
+            <h2 class="item-title">Artisan Baguettes (Pair)</h2>
+            <p class="item-desc">Classic Parisian crispy crust baguettes, stone-baked with a delicate sourdough aroma.</p>
+            <div class="card-footer">
+              <span class="item-price">$5.50</span>
+              <button class="btn-add" onclick="addToCart('Baguette Pair', 5.50)">+ Add</button>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Cart & Pre-Order Sidebar -->
+      <aside class="cart-box">
+        <div class="cart-title">
+          <span>Your Basket</span>
+          <span class="cart-badge" id="cart-count">0 items</span>
+        </div>
+
+        <ul class="cart-items" id="cart-list">
+          <li class="cart-empty">Your basket is empty</li>
+        </ul>
+
+        <div class="cart-total-row">
+          <span>Total:</span>
+          <span id="cart-total">$0.00</span>
+        </div>
+
+        <form class="checkout-form" onsubmit="submitOrder(event)">
+          <label for="cust-name">Your Full Name</label>
+          <input type="text" id="cust-name" placeholder="e.g. Alex Smith" required />
+
+          <label for="pickup-slot">Pickup Time Slot</label>
+          <select id="pickup-slot" required>
+            <option value="Today: 9:00 AM - 11:00 AM">Today: 9:00 AM - 11:00 AM</option>
+            <option value="Today: 11:00 AM - 1:00 PM">Today: 11:00 AM - 1:00 PM</option>
+            <option value="Tomorrow Morning (8:00 AM - 10:00 AM)">Tomorrow Morning (8:00 AM - 10:00 AM)</option>
+          </select>
+
+          <button type="submit" class="btn-checkout">Send Order via WhatsApp</button>
+        </form>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const cart = [];
+
+    function addToCart(title, price) {
+      const existing = cart.find(i => i.title === title);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ title, price, qty: 1 });
+      }
+      renderCart();
+    }
+
+    function renderCart() {
+      const listEl = document.getElementById('cart-list');
+      const countEl = document.getElementById('cart-count');
+      const totalEl = document.getElementById('cart-total');
+
+      const totalItems = cart.reduce((acc, i) => acc + i.qty, 0);
+      const totalPrice = cart.reduce((acc, i) => acc + (i.price * i.qty), 0);
+
+      countEl.textContent = `${totalItems} item${totalItems === 1 ? '' : 's'}`;
+      totalEl.textContent = `$${totalPrice.toFixed(2)}`;
+
+      if (cart.length === 0) {
+        listEl.innerHTML = '<li class="cart-empty">Your basket is empty</li>';
+        return;
+      }
+
+      listEl.innerHTML = cart.map(i => `
+        <li class="cart-item">
+          <span>${i.title} × ${i.qty}</span>
+          <strong>$${(i.price * i.qty).toFixed(2)}</strong>
+        </li>
+      `).join('');
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      if (cart.length === 0) {
+        alert("Please add at least one item to your basket first.");
+        return;
+      }
+
+      const name = document.getElementById('cust-name').value;
+      const slot = document.getElementById('pickup-slot').value;
+      const total = document.getElementById('cart-total').textContent;
+
+      const orderSummary = cart.map(i => `- ${i.title} (x${i.qty})`).join('%0A');
+      const text = `Hi! I would like to place a bakery pre-order:%0A%0A*Name:* ${encodeURIComponent(name)}%0A*Pickup Slot:* ${encodeURIComponent(slot)}%0A%0A*Order:*%0A${orderSummary}%0A%0A*Total:* ${total}`;
+
+      // Update phone number (including country code) to your bakery WhatsApp number
+      window.open(`https://wa.me/15537824?text=${text}`, '_blank');
+    }
+  </script>
+</body>
+</html>
